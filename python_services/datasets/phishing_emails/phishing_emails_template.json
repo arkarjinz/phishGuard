@@ -1,0 +1,15 @@
+[
+  {
+    "content": "Description of the phishing email pattern or content",
+    "category": "phishing_emails",
+    "keywords": [
+      "email",
+      "subject",
+      "sender"
+    ],
+    "metadata": {
+      "email_type": "spear_phishing/mass_phishing",
+      "target": "individuals/corporate"
+    }
+  }
+]

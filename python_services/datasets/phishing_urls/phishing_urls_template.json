@@ -1,0 +1,16 @@
+[
+  {
+    "content": "Description of the phishing URL or pattern",
+    "category": "phishing_urls",
+    "keywords": [
+      "keyword1",
+      "keyword2",
+      "keyword3"
+    ],
+    "metadata": {
+      "threat_type": "type_of_threat",
+      "severity": "low/medium/high",
+      "target_industry": "banking/healthcare/general"
+    }
+  }
+]

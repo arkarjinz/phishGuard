@@ -1,0 +1,16 @@
+[
+  {
+    "content": "Threat intelligence information or IOC",
+    "category": "threat_intelligence",
+    "keywords": [
+      "ioc",
+      "indicator",
+      "threat"
+    ],
+    "metadata": {
+      "ioc_type": "ip/domain/hash",
+      "confidence": "high/medium/low",
+      "source": "internal/external"
+    }
+  }
+]

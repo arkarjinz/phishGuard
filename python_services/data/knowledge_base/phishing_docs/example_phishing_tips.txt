@@ -1,0 +1,40 @@
+Phishing Detection Tips and Best Practices
+
+1. EMAIL PHISHING RED FLAGS:
+- Urgent language demanding immediate action
+- Requests for sensitive information (passwords, SSN, credit card)
+- Suspicious sender addresses (slight misspellings of legitimate domains)
+- Generic greetings instead of personalized ones
+- Poor grammar and spelling errors
+- Suspicious links or attachments
+
+2. WEBSITE PHISHING INDICATORS:
+- URLs that don't match the expected domain
+- Missing or invalid SSL certificates
+- Poor website design or layout
+- Requests for unnecessary personal information
+- Pop-ups asking for credentials
+
+3. SOCIAL ENGINEERING TECHNIQUES:
+- Impersonating authority figures (CEO, IT support, government)
+- Creating false urgency or scarcity
+- Using fear tactics (account suspension, legal action)
+- Offering unexpected rewards or prizes
+- Exploiting current events or trends
+
+4. PROTECTIVE MEASURES:
+- Enable two-factor authentication on all accounts
+- Use unique, strong passwords for each service
+- Verify sender information before responding
+- Hover over links to check actual URLs
+- Never share passwords or sensitive data via email
+- Keep software and systems updated
+- Use reputable antivirus and security software
+
+5. WHAT TO DO IF YOU SUSPECT PHISHING:
+- Don't click on suspicious links or attachments
+- Don't provide requested information
+- Report suspicious emails to your IT department
+- Forward phishing emails to reportphishing@apwg.org
+- Delete suspicious emails immediately
+- Monitor your accounts for unusual activity 

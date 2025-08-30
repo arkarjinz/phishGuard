@@ -1,0 +1,144 @@
+{
+  "phishing_detection": {
+    "common_indicators": [
+      {
+        "id": "urgent_language",
+        "content": "Urgent language and time pressure are common phishing tactics. Phrases like 'act now', 'limited time', 'account suspended' create urgency to bypass rational thinking.",
+        "category": "social_engineering",
+        "confidence": 0.9
+      },
+      {
+        "id": "suspicious_links",
+        "content": "Suspicious links often use URL shorteners, misspelled domains, or subdomains that mimic legitimate sites. Always hover over links before clicking.",
+        "category": "technical",
+        "confidence": 0.95
+      },
+      {
+        "id": "personal_info_requests",
+        "content": "Legitimate organizations rarely ask for sensitive information via email. Be suspicious of requests for passwords, SSN, or credit card details.",
+        "category": "social_engineering",
+        "confidence": 0.9
+      },
+      {
+        "id": "generic_greetings",
+        "content": "Phishing emails often use generic greetings like 'Dear Customer' instead of your actual name, indicating mass targeting.",
+        "category": "social_engineering",
+        "confidence": 0.8
+      },
+      {
+        "id": "poor_grammar",
+        "content": "Poor grammar and spelling errors are common in phishing emails, especially those from non-native English speakers.",
+        "category": "social_engineering",
+        "confidence": 0.7
+      }
+    ],
+    "email_analysis": [
+      {
+        "id": "sender_analysis",
+        "content": "Check the sender's email address carefully. Phishers often use addresses that look similar to legitimate ones but with slight variations.",
+        "category": "technical",
+        "confidence": 0.9
+      },
+      {
+        "id": "attachment_risks",
+        "content": "Be extremely cautious with email attachments, especially .exe, .zip, or .doc files. These can contain malware.",
+        "category": "technical",
+        "confidence": 0.95
+      },
+      {
+        "id": "logo_quality",
+        "content": "Poor quality or slightly off logos can indicate phishing attempts. Legitimate companies maintain high-quality branding.",
+        "category": "visual",
+        "confidence": 0.8
+      }
+    ],
+    "url_analysis": [
+      {
+        "id": "domain_check",
+        "content": "Always verify the domain name in URLs. Phishers use domains that look similar to legitimate ones (e.g., paypa1.com instead of paypal.com).",
+        "category": "technical",
+        "confidence": 0.95
+      },
+      {
+        "id": "https_check",
+        "content": "Check for HTTPS and valid SSL certificates. However, some phishing sites now use HTTPS, so this alone is not sufficient.",
+        "category": "technical",
+        "confidence": 0.7
+      },
+      {
+        "id": "path_analysis",
+        "content": "Suspicious URL paths often contain random strings, excessive parameters, or unusual subdirectories.",
+        "category": "technical",
+        "confidence": 0.8
+      }
+    ],
+    "recovery_guidance": [
+      {
+        "id": "immediate_actions",
+        "content": "If you suspect phishing: 1) Don't click any links, 2) Don't download attachments, 3) Report to IT security, 4) Change passwords if compromised.",
+        "category": "recovery",
+        "confidence": 0.95
+      },
+      {
+        "id": "password_security",
+        "content": "Use unique, strong passwords for each account. Consider using a password manager to generate and store secure passwords.",
+        "category": "recovery",
+        "confidence": 0.9
+      },
+      {
+        "id": "two_factor_auth",
+        "content": "Enable two-factor authentication (2FA) on all important accounts to add an extra layer of security.",
+        "category": "recovery",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "threat_intelligence": {
+    "current_trends": [
+      {
+        "id": "ai_generated_phishing",
+        "content": "AI-generated phishing emails are becoming more sophisticated and harder to detect. They often have better grammar and more convincing content.",
+        "category": "trends",
+        "confidence": 0.9
+      },
+      {
+        "id": "smishing_rise",
+        "content": "SMS phishing (smishing) is on the rise, with attackers using text messages to deliver malicious links or request sensitive information.",
+        "category": "trends",
+        "confidence": 0.85
+      },
+      {
+        "id": "vishing_attacks",
+        "content": "Voice phishing (vishing) attacks use phone calls to impersonate legitimate organizations and extract sensitive information.",
+        "category": "trends",
+        "confidence": 0.8
+      }
+    ]
+  },
+  "industry_specific": {
+    "banking": [
+      {
+        "id": "banking_phishing",
+        "content": "Banking phishing emails often claim account suspension, unusual activity, or require immediate verification. Never click links in banking emails.",
+        "category": "banking",
+        "confidence": 0.95
+      }
+    ],
+    "healthcare": [
+      {
+        "id": "healthcare_phishing",
+        "content": "Healthcare phishing often targets patient data and medical records. Be suspicious of emails claiming to be from insurance companies or medical providers.",
+        "category": "healthcare",
+        "confidence": 0.9
+      }
+    ],
+    "government": [
+      {
+        "id": "government_phishing",
+        "content": "Government phishing emails often claim to be from tax agencies, law enforcement, or other official entities. Verify through official channels.",
+        "category": "government",
+        "confidence": 0.9
+      }
+    ]
+  }
+} 

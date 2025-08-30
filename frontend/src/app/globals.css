@@ -1,0 +1,646 @@
+@import "tailwindcss";
+
+/* Custom cursor styles - only on desktop */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+  
+  /* Fallback to default cursor for interactive elements */
+  button,
+  button *,
+  a,
+  a *,
+  input,
+  input *,
+  select,
+  select *,
+  textarea,
+  textarea *,
+  [role="button"],
+  [role="button"] *,
+  [tabindex]:not([tabindex="-1"]),
+  [tabindex]:not([tabindex="-1"]) *,
+  .cursor-auto,
+  .cursor-auto *,
+  .cursor-pointer,
+  .cursor-pointer *,
+  .cursor-text,
+  .cursor-text * {
+    cursor: auto !important;
+  }
+  
+  /* Specific cursor types */
+  .cursor-pointer,
+  .cursor-pointer * {
+    cursor: pointer !important;
+  }
+  
+  .cursor-text,
+  .cursor-text * {
+    cursor: text !important;
+  }
+  
+  .cursor-default,
+  .cursor-default * {
+    cursor: default !important;
+  }
+}
+
+/* Show default cursor for mobile/touch devices */
+@media (hover: none) and (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+/* Ensure animations work properly with custom cursor */
+.motion-safe:animate-* {
+  z-index: 1;
+}
+
+/* Ensure viewport animations trigger properly */
+[data-framer-motion] {
+  will-change: transform, opacity;
+}
+
+/* Ensure mobile scrolling works */
+html, body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Error state cursor fallback */
+.error,
+[data-error="true"],
+.has-error,
+.is-error {
+  cursor: auto !important;
+}
+
+/* Ensure interactive elements always have proper cursor */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[tabindex]:not([tabindex="-1"]) {
+  cursor: auto !important;
+}
+
+/* Fix for mobile touch scrolling */
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    cursor: auto !important;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Allow scrolling on mobile */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Force dark mode scrollbar override */
+html.dark ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb) !important;
+  border: none !important;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover) !important;
+}
+
+/* Additional dark mode selectors */
+body.dark ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb) !important;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+html.dark * {
+  scrollbar-color: var(--scrollbar-thumb) transparent !important;
+}
+
+body.dark * {
+  scrollbar-color: var(--scrollbar-thumb) transparent !important;
+}
+
+.dark * {
+  scrollbar-color: var(--scrollbar-thumb) transparent !important;
+}
+
+:root {
+  --background: rgb(248, 250, 252);
+  --foreground: rgb(17, 25, 39);
+  --card: rgb(255, 255, 255);
+  --card-foreground: rgb(17, 25, 39);
+  --popover: rgb(255, 255, 255);
+  --popover-foreground: rgb(17, 25, 39);
+  --primary: rgb(142, 197, 255);
+  --primary-foreground: rgb(248, 250, 252);
+  --secondary: rgb(232, 118, 152);
+  --secondary-foreground: rgb(248, 250, 252);
+  --muted: rgb(224, 232, 245);
+  --muted-foreground: rgb(71, 85, 105);
+  --accent: rgb(224, 232, 245);
+  --accent-foreground: rgb(17, 25, 39);
+  --destructive: rgb(239, 68, 68);
+  --destructive-foreground: rgb(248, 250, 252);
+  --border: rgb(209, 220, 235);
+  --input: rgb(209, 220, 235);
+  --ring: rgb(74, 144, 226);
+  --chart-1: rgb(74, 144, 226);
+  --chart-2: rgb(245, 166, 35);
+  --chart-3: rgb(232, 118, 152);
+  --chart-4: rgb(126, 211, 33);
+  --chart-5: rgb(189, 16, 224);
+  --sidebar: rgb(255, 255, 255);
+  --sidebar-foreground: rgb(17, 25, 39);
+  --sidebar-primary: rgb(74, 144, 226);
+  --sidebar-primary-foreground: rgb(248, 250, 252);
+  --sidebar-accent: rgb(224, 232, 245);
+  --sidebar-accent-foreground: rgb(17, 25, 39);
+  --sidebar-border: rgb(209, 220, 235);
+  --sidebar-ring: rgb(74, 144, 226);
+  --font-sans: Quicksand;
+  --font-serif: serif;
+  --font-mono: monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0rem;
+  --spacing: 0.25rem;
+  --scrollbar-thumb: rgb(142, 197, 255);
+  --scrollbar-thumb-hover: rgb(120, 180, 240);
+}
+
+.dark {
+  --background: rgb(10, 16, 26);
+  --foreground: rgb(224, 232, 245);
+  --card: rgb(17, 25, 39);
+  --card-foreground: rgb(224, 232, 245);
+  --popover: rgb(17, 25, 39);
+  --popover-foreground: rgb(224, 232, 245);
+  --primary: rgb(74, 144, 226);
+  --primary-foreground: rgb(10, 16, 26);
+  --secondary: rgb(232, 118, 152);
+  --secondary-foreground: rgb(10, 16, 26);
+  --muted: rgb(26, 38, 56);
+  --muted-foreground: rgb(160, 174, 192);
+  --accent: rgb(46, 74, 110);
+  --accent-foreground: rgb(224, 232, 245);
+  --destructive: rgb(217, 71, 71);
+  --destructive-foreground: rgb(248, 250, 252);
+  --border: rgb(46, 74, 110);
+  --input: rgb(46, 74, 110);
+  --ring: rgb(74, 144, 226);
+  --chart-1: rgb(74, 144, 226);
+  --chart-2: rgb(245, 166, 35);
+  --chart-3: rgb(232, 118, 152);
+  --chart-4: rgb(126, 211, 33);
+  --chart-5: rgb(189, 16, 224);
+  --sidebar: rgb(17, 25, 39);
+  --sidebar-foreground: rgb(224, 232, 245);
+  --sidebar-primary: rgb(74, 144, 226);
+  --sidebar-primary-foreground: rgb(10, 16, 26);
+  --sidebar-accent: rgb(46, 74, 110);
+  --sidebar-accent-foreground: rgb(224, 232, 245);
+  --sidebar-border: rgb(46, 74, 110);
+  --sidebar-ring: rgb(74, 144, 226);
+  --font-sans: Quicksand;
+  --font-serif: serif;
+  --font-mono: monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.10), 0px 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.25);
+  --scrollbar-thumb: rgb(232, 118, 152);
+  --scrollbar-thumb-hover: rgb(220, 100, 140);
+}
+
+/* Ensure dark mode applies to all elements */
+html.dark {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html.dark body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Additional dark mode overrides for better coverage */
+.dark * {
+  border-color: var(--border);
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: var(--input);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.dark button {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
+
+body {
+  letter-spacing: var(--tracking-normal);
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  line-height: 1.6;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Ensure text visibility */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-foreground);
+}
+
+p, span, div {
+  color: inherit;
+}
+
+/* Fix for potential text invisibility issues */
+* {
+  box-sizing: border-box;
+}
+
+*:not([class*="opacity-0"]) {
+  opacity: 1;
+}
+
+/* Dark mode transitions */
+* {
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Enhanced dark mode support for components */
+.dark .bg-background {
+  background-color: var(--color-background);
+}
+
+.dark .text-foreground {
+  color: var(--color-foreground);
+}
+
+.dark .border-border {
+  border-color: var(--color-border);
+}
+
+/* Custom animations for PhishGuard */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-primary);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--color-primary), 0 0 40px var(--color-secondary);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.5s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-ripple {
+  animation: ripple 0.6s linear;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark mode nav link hover effects */
+.dark nav a:hover,
+.dark .nav-link:hover,
+.dark [role="navigation"] a:hover,
+.dark .navbar a:hover,
+.dark .navigation a:hover {
+  color: rgb(232, 118, 152) !important; /* Pink color */
+  transition: color 0.3s ease;
+}
+
+/* Dark mode nav link active states */
+.dark nav a.active,
+.dark .nav-link.active,
+.dark [role="navigation"] a.active,
+.dark .navbar a.active,
+.dark .navigation a.active {
+  color: rgb(232, 118, 152) !important; /* Pink color */
+}
+
+/* Dark mode nav link focus states */
+.dark nav a:focus,
+.dark .nav-link:focus,
+.dark [role="navigation"] a:focus,
+.dark .navbar a:focus,
+.dark .navigation a:focus {
+  color: rgb(232, 118, 152) !important; /* Pink color */
+  outline: 2px solid rgb(232, 118, 152);
+  outline-offset: 2px;
+}
+
+/* Ensure the hover effect works with Tailwind classes */
+.dark .text-muted-foreground:hover {
+  color: rgb(232, 118, 152) !important;
+}
+
+.dark .hover\:text-primary:hover {
+  color: rgb(232, 118, 152) !important;
+}
+
+/* Custom gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.gradient-bg-animated {
+  background: linear-gradient(45deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Enhanced text visibility */
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Model viewer styling */
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+/* Bottom navigation safe area */
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Floating navbar */
+.navbar-floating {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Chat drawer styling */
+.chat-drawer {
+  z-index: 50;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-scale-in,
+  .animate-slide-in-right {
+    animation: none;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
